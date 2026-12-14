@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Split Bill Baru</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="wadah atas-split">
+    <a class="btn kecil putih" href="index.html">← Beranda</a>
+    <h1>Split bill baru</h1>
+  </header>
+
+  <main class="wadah">
+    <ol class="progres">
+      <li id="p1" class="aktif">1 Pesanan</li>
+      <li id="p2">2 Biaya</li>
+      <li id="p3">3 Hasil</li>
+    </ol>
+
+    <section id="langkah-1">
+      <div class="kartu">
+        <label for="judul">Acara apa nih?</label>
+        <input id="judul" placeholder="Makan malam di Bintaro" autocomplete="off">
+      </div>
+
+      <div class="kartu">
+        <h2><span class="ikon pink"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Siapa aja yang ikut?</h2>
+        <form id="form-orang" class="baris">
+          <input id="nama-baru" placeholder="Ketik nama, lalu Enter" autocomplete="off">
+          <button type="submit" class="btn pink">+ Orang</button>
+        </form>
+        <p id="kosong" class="catatan">Tambah nama dulu. Habis itu langsung isi pesanannya di kartu orangnya.</p>
+      </div>
+
+      <div id="daftar-orang"></div>
+
+      <div id="kartu-bareng" class="kartu" hidden>
+        <h2><span class="ikon mint"><svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>Pesanan bareng</h2>
+        <p class="catatan">Buat yang dimakan rame-rame. Pilih siapa aja yang ikut patungan.</p>
+        <div id="daftar-bareng"></div>
+        <button type="button" id="tambah-bareng" class="btn kecil">+ Pesanan bareng</button>
+      </div>
+
+      <p id="ringkas" class="ringkas" hidden></p>
+    </section>
+
+    <section id="langkah-2" hidden>
+      <div class="kartu">
+        <h2><span class="ikon biru"><svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg></span>Siapa yang talangin dulu?</h2>
+        <select id="pembayar"></select>
+      </div>
+
+      <div class="kartu">
+        <h2><span class="ikon kuning"><svg viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg></span>Pajak dan service</h2>
+        <p id="sub-biaya" class="catatan"></p>
+
+        <label for="pajak">Pajak (Rp)</label>
+        <div class="baris">
+          <input type="text" inputmode="numeric" id="pajak" placeholder="Rp0">
+          <button type="button" class="btn kecil" data-target="pajak" data-persen="10">10%</button>
+          <button type="button" class="btn kecil" data-target="pajak" data-persen="11">11%</button>
+        </div>
+
+        <label for="layanan">Biaya layanan (Rp)</label>
+        <div class="baris">
+          <input type="text" inputmode="numeric" id="layanan" placeholder="Rp0">
+          <button type="button" class="btn kecil" data-target="layanan" data-persen="5">5%</button>
+          <button type="button" class="btn kecil" data-target="layanan" data-persen="10">10%</button>
+        </div>
+        <p class="catatan">Klik persennya setelah semua harga terisi. Angkanya tetap bisa diubah manual.</p>
+      </div>
+    </section>
+
+    <section id="langkah-3" hidden>
+      <div class="kartu warna-kuning hasil-atas">
+        <p id="judul-hasil" class="label"></p>
+        <p id="total-hasil" class="total-besar"></p>
+        <p>total tagihan</p>
+      </div>
+      <ul id="hasil" class="hasil"></ul>
+      <button type="button" id="salin" class="btn mint besar">Salin buat WhatsApp</button>
+      <a class="btn putih besar" href="split.html">Split bill lagi</a>
+      <a class="btn putih besar" href="index.html">Lihat riwayat</a>
+    </section>
+
+    <p id="status" class="galat"></p>
+  </main>
+
+  <nav id="navigasi" class="navigasi">
+    <button type="button" id="mundur" class="btn putih" hidden>← Balik</button>
+    <button type="button" id="maju" class="btn pink">Lanjut →</button>
+  </nav>
+
+  <script src="common.js"></script>
+  <script src="split.js"></script>
+</body>
+</html>
